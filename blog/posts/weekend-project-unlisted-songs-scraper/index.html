@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="What I learned from building an unlisted songs scraper and what I'd do differently next time.">
+	<title>Weekend Project: Unlisted Songs Scraper | Shavaughn Dunson</title>
+	<link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<a class="site-name" href="../../../">Shavaughn Dunson<span>.</span></a>
+		<nav aria-label="Main navigation">
+			<a href="../../../">Home</a>
+			<a href="../../../experience/">Experience</a>
+			<a href="../../../projects/">Projects</a>
+			<a href="../../../blog/" aria-current="page">Blog</a>
+			<a href="../../../contact/">Contact</a>
+		</nav>
+	</header>
+
+	<main class="article-body">
+		<a class="back-link" href="../../">← Back to blog posts</a>
+		<p class="eyebrow">Shavaughn's Tech Blog</p>
+		<h1>Weekend Project: Unlisted Songs Scraper</h1>
+		<p class="lead">What I learned and what I'd do differently next time</p>
+		<time class="post-date" datetime="2026-11-29">November 29, 2026</time>
+
+		<p>This Thanksgiving weekend, all the family went their separate ways Saturday morning. I used the rest of my Saturday to catch up on schoolwork and some tasks for my Research assistant work. When I woke up on Sunday, I suddenly had the motivation to build something, so I picked up a project I'd been wanting to make for a little while now, since around September.</p>
+
+		<p>The Inland Empire's Nueve Lio is currently one of my favorite artists. I've been listening to his music since my freshman year of college, and it's just hit after hit. I only think I've ever heard one bad song from him. Due to this, I have a lot of his songs on a playlist I listen to often. Little by little, songs that were on my playlist were graying out in my Apple Music. I'm not sure if it's because of a licensing deal or what, but he'd removed a lot of his old songs. He even removed certain songs from his older albums and kept others.</p>
+
+		<figure class="article-image-wrap">
+			<img class="article-image" src="top-artists-2024.png" alt="Apple Music Replay showing Dende, Nueve Lio, and Bk$ as top artists">
+			<figcaption>Some of My Most-Listened Artists in 2024</figcaption>
+		</figure>
+
+		<p>I was just slightly frustrated by this. And while going through the methodical method of looking for the songs, screen recording, and using an mp3 converter, I was thinking I could definitely automate this process. So I came up with the idea to make this app. I was originally going to make this a website that anyone can use, and maybe put an ad or two on there. But once I started doing some research into the legality of everything, I realized I don't currently have the bandwidth for those types of problems. After I came up with the idea, life picked up quite a bit, so it was put on hold until now.</p>
+
+		<figure class="article-image-wrap">
+			<img class="article-image" src="simple-user-interaction.png" alt="The scraper resolving Nueve Lio and searching SoundCloud and YouTube">
+			<figcaption>Simple User Interaction with the Project</figcaption>
+		</figure>
+
+		<p>The project is relatively simple. A user inputs the name of an artist whose unreleased songs they'd like to find. First, I use the Apple Music API to find that artist's released songs (I opted for this because the API doesn't require a key). Then I search through SoundCloud and YouTube to find songs that are on those platforms which aren't on Apple Music. The user selects the songs they'd like to download, then those songs are downloaded to their directory of choice. The main goal I had for this project was for it to be very easy to set up and use. I wanted the output to be in a format which you can directly upload to your streaming platform of choice. Due to this, the app collects cover images and metadata for easy integration.</p>
+
+		<figure class="article-image-wrap">
+			<img class="article-image" src="folder-output.png" alt="Nueve Lio music files and cover images displayed in Finder">
+			<figcaption>The Folder Output by This Application</figcaption>
+		</figure>
+
+		<p>I decided that this project would be a good opportunity for me to experiment with spec-driven development. Spec-driven development is essentially the practice of giving AI agents access to documents which specify the requirements of a system you want to build rather than explicitly including them in the prompt. I took this a step further, where I had the agent grill me on questions I hadn't quite thought of regarding the project, then use my answers along with my initial project brief to define these specification documents. They came out extremely polished. Going through them, other than minor changes, I didn't find anything I disagreed with. From there, I had the agent create an implementation plan along with a tracker/ledger to allow multiple agents to work together on a project. This ledger included the specification documents that were required to complete a task along with the prerequisite tasks. Then, while developing, I had subagents created which were dedicated to ensuring guidelines were met, tests passed, and specs were met. Overall, the development process was very smooth. I was able to complete this project in a very short window, about 2-3 hours, as well as understand how it works and all the parts that work together. There were a few tweaks I needed to make at the end, but overall, it worked exactly how I envisioned it. Spec-driven development is clearly very powerful, and while I've done micro-versions of it in the past, in the future I will definitely be leveraging it more heavily.</p>
+
+		<figure class="article-image-wrap">
+			<img class="article-image" src="specification-document.png" alt="A project specification document open in VS Code">
+			<figcaption>One of This Project's Specification Documents</figcaption>
+		</figure>
+
+		<p>In fact, it almost worked too well. While I learned some text processing concepts like fuzzy matching and canonicalization, I didn't get that feeling that I really built this project. I'm currently doing a Senior Design Project, and for my presentation to end the semester, our team was tasked with System Design and UI/UX design. I put actual time and intellectual energy into our system design. From there, I teamed up with AI to improve the system, but with the full role I had in designing the system in the first place, even if AI handles all of the actual code implementation, it will still feel like my project. Everything, from the classes, to the functions, to the high-level design, to the database schema, to the MVVM frontend architecture, that's all ours. In this project, while I was asked some of these questions while being grilled, AI mainly did all of the thinking. I don't mind not writing code, but I do mind not thinking. That's why, in the future, I will be doing the system design and software architecture myself, for the purposes of learning.</p>
+
+		<figure class="article-image-wrap">
+			<img class="article-image" src="track-selection.png" alt="Interactive terminal screen listing available Nueve Lio tracks">
+			<figcaption>Track Selection Screen</figcaption>
+		</figure>
+
+		<p>Overall, I'm glad I did this project. For one, the tooling itself is definitely something I will be using extensively for a long time, these artists be playing fr. But also, I learned a lot about development methodology and the things I like and dislike. Feel free to check out the project by clicking the link below:</p>
+
+		<p><a href="https://github.com/Stdunson/Unlisted-Songs-Scraper">https://github.com/Stdunson/Unlisted-Songs-Scraper</a></p>
+
+		<aside class="court-principle">
+			<strong>The Main Idea</strong>
+			<p>Spec-driven development can make building software remarkably fast, but I want to own the system design and software architecture myself so the project teaches me how to think, not just how to ship.</p>
+		</aside>
+	</main>
+
+	<footer>
+		<p>&copy; 2026 Shavaughn Dunson</p>
+	</footer>
+</body>
+</html>
